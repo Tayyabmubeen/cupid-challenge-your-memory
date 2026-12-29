@@ -13,9 +13,9 @@ end
 
 function resetGame()
   number = {}
-  k = 0
+  k = 23
   score = 10
-  timer = 2
+  timer = 1.5
   f = true
   tflag = true
   for i=1,50 do
@@ -28,10 +28,10 @@ function love.update(dt)
   if start~="play" then return end
   if timer>0 then timer = timer-dt end
 
-  if k==25 and score>=12 then
+  if k==26 and score>=12 then
     tflag = false
     start = "level2"
-  elseif k==25 and score<12 then
+  elseif k==26 and score<12 then
     start = 'fail'
   elseif k>50 then
     start = "over"
@@ -45,8 +45,8 @@ function love.draw()
     ss.draw()
     return
   end
-  if timer<0 and flag then
-    tflag = false
+  if timer>0 and start~='fail' then
+
     love.graphics.print(k)
     if number[k] == 1 then
       love.graphics.setColor(1,0,1)
@@ -61,44 +61,32 @@ function love.draw()
       love.graphics.setColor(1,1,1)
       love.graphics.polygon("fill",400,100,100,500,700,500)
     end
+    love.graphics.print(k)
   end
   love.graphics.setColor(1,1,1)
   if timer<0 then
-    timer = 2
+    timer = 1.5
     k = k+1
-    tflag = true
+    f = true
     -- else
     --   timer = 1.25
   end
 
   if start=="over" then es.draw() return end
   if start=="fail" then endscrean1.draw() return end
-
-  if k==25 and score>=12 then
-    r1.draw()
-    return
-  end
-  if k==25 and score<12 then
-    endscrean1.draw()
-    return
-  end
-
-  if k==50 then
-    es.draw()
-    return
-  end
+  if start=="level2" then r1.draw() return end
 end
 
 
 function love.keypressed(key)
-  
+
   if key == "escape" then
     love.event.quit()
   elseif key=="return" or key=="kpenter" then
     start = "play"
     resetGame()
   end
-  
+
   if start=="play" and k>2 and f then
     f = false
     if key=="r" and number[k-2] == 1 then
