@@ -13,11 +13,12 @@ end
 
 function resetGame()
   number = {}
-  k = 23
-  score = 10
+  k = 50
+  score = 15
   timer = 1.5
   f = true
   tflag = true
+  state = "not"
   for i=1,50 do
     local j = love.math.random(1,4)
     table.insert(number,j)
@@ -26,15 +27,18 @@ end
 
 function love.update(dt)
   if start~="play" then return end
-  if timer>0 then timer = timer-dt end
+  if timer>0 then timer = timer-dt*50  end
 
   if k==26 and score>=12 then
     tflag = false
-    start = "level2"
+    state = "level2"
   elseif k==26 and score<12 then
     start = 'fail'
   elseif k>50 then
     start = "over"
+  end
+  if key == "space" and state=="level2" then
+    k = k+1
   end
 end
 
@@ -61,20 +65,20 @@ function love.draw()
       love.graphics.setColor(1,1,1)
       love.graphics.polygon("fill",400,100,100,500,700,500)
     end
-    love.graphics.print(k)
+    love.graphics.print(timer,10,10)
   end
   love.graphics.setColor(1,1,1)
-  if timer<0 then
+  if timer<0 and state~="level2" then
     timer = 1.5
     k = k+1
     f = true
-    -- else
-    --   timer = 1.25
+  else
+      timer = 1.25
   end
 
   if start=="over" then es.draw() return end
   if start=="fail" then endscrean1.draw() return end
-  if start=="level2" then r1.draw() return end
+  if state=="level2" then r1.draw() return end
 end
 
 
@@ -86,7 +90,9 @@ function love.keypressed(key)
     start = "play"
     resetGame()
   end
-
+  if key == "space" and state == " level2" then
+    resetGame()
+  end
   if start=="play" and k>2 and f then
     f = false
     if key=="r" and number[k-2] == 1 then
