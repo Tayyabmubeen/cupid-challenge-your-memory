@@ -2,6 +2,10 @@ local ss = require("startscreen")
 local r1 = require("r1")
 local endscrean1 = require("endscrean1")
 local es = require("endscreen")
+local sprite = love.graphics.newImage("sprites/sprite.png")
+sprite:setFilter("nearest", "nearest")
+local sprite2 = love.graphics.newImage("sprites/sprite-2.png")
+sprite2:setFilter("nearest", "nearest")
 
 function love.load()
   tfont = love.graphics.newFont(40)
@@ -14,17 +18,15 @@ end
 
 function resetGame()
   number = {}
-  f = true
-  tflag = true
-   for i=1,50 do
-    local j = love.math.random(1,4)
-    table.insert(number,j)
-  end
   k = 0
   score = 0
   timer = 2
-  pscore = 0
-
+  f = true
+  tflag = true
+  for i=1,50 do
+    local j = love.math.random(1,4)
+    table.insert(number,j)
+  end
 end
 
 function love.update(dt)
@@ -34,17 +36,15 @@ function love.update(dt)
   end
 
   if k==25 and score>=12 then
-    pscore = score
-    score = 0
     tflag = false
     start = "level2"
   elseif k>50 then
     start = 'over'
   else
     start = "fail"
-
   end
 end
+
 
 function love.draw()
   love.graphics.print(score,200,20)
@@ -52,7 +52,7 @@ function love.draw()
     ss.draw()
     return
   end
-  if timer>0 then
+  if timer>0 and f then
     love.graphics.print(k)
     if number[k] == 1 then
       love.graphics.setColor(1,0,1)
@@ -67,42 +67,50 @@ function love.draw()
       love.graphics.setColor(1,1,1)
       love.graphics.polygon("fill",400,100,100,500,700,500)
     end
+
     if tflag then
       timer = 2
+      k = k+1
+      f = true
     else
       timer = 1.25
     end
-    f = true
-    k = k+1
-
   end
 
+
   if start=="over" then
-    love.graphics.print("your score is "..score,100,10)
+    es.draw()
+    return
+  end
+
+  if start=="fail" then
+    endscrean1.draw()
+    return
   end
 
   if k==25 and score>=12 then
     r1.draw()
     return
   elseif k==25 and score<12 then
-    love.graphics.print("You're score is "..pscore,250,400)
+    love.graphics.print("You're score is "..score,250,400)
     endscrean1.draw()
     return
   end
+
   if k==50 then
     es.draw()
     return
   end
-end
 
+end
 
 
 function love.keypressed(key)
   if key == "escape" then
     love.event.quit()
   elseif key=="return" then
-    resetGame()
     start = "play"
+    resetGame()
   end
   if start=="play" and k>2 and f then
     f = false
