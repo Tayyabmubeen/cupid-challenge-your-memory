@@ -9,13 +9,16 @@ function love.load()
   start = "start"
   ss.draw()
   resetGame()
+  round2()
+  pk = 0
+  round = 1
   pscore = 0
 end
 
 function resetGame()
   number = {}
-  k = 1
-  score = 0
+  k = 0
+  score = 13
   timer = 1.5
   roundandend = true
   f = true
@@ -27,15 +30,29 @@ function resetGame()
   end
 end
 
+function round2()
+  number = {}
+  k = 27
+  score = 0
+  timer = 1
+  f = true
+  tflag = true
+  state = "not"
+  for i=1,50 do
+    local rt = love.math.random(1,4)
+    table.insert(number,rt)
+  end
+end
 
 function love.update(dt)
   if start~="play" then return end
-  if timer>0 then timer = timer-dt  end
+  if timer>0 then timer = timer-dt*80  end
 
   if k==26 and score>=12 then
     tflag = false
     state = "level2"
     pscore = score
+    pk = 26
   elseif k==26 and score<12 then
     start = 'fail'
   elseif k>50 then
@@ -78,7 +95,7 @@ function love.draw()
 
   if start=="over" then es.draw() return end
   if start=="fail" then endscrean1.draw() return end
-  if state=="level2" and roundandend then r1.draw() return end
+  if state=="level2" then r1.draw() return end
 end
 
 
@@ -92,7 +109,7 @@ function love.keypressed(key)
   end
   if key == "space" and state == "level2" then
     start = "play"
-    resetGame()
+    round2()
   end
   if start=="play" and k>2 and f then
     f = false

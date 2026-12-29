@@ -13,5 +13,4 @@ function r1.draw()
   love.graphics.print("PrEss 'SpaCe' if you have enough cOurAGe",10,250,0,1,1.4)
   love.graphics.print("OtherwIsE LeAve is bEsT OptIoN bY prEssiNg 'esC'",12,300,0,1,2)
 end
-
 return r1
