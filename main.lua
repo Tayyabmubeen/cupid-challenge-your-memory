@@ -9,13 +9,15 @@ function love.load()
   start = "start"
   ss.draw()
   resetGame()
+  pscore = 0
 end
 
 function resetGame()
   number = {}
-  k = 50
-  score = 15
+  k = 1
+  score = 0
   timer = 1.5
+  roundandend = true
   f = true
   tflag = true
   state = "not"
@@ -25,20 +27,19 @@ function resetGame()
   end
 end
 
+
 function love.update(dt)
   if start~="play" then return end
-  if timer>0 then timer = timer-dt*50  end
+  if timer>0 then timer = timer-dt  end
 
   if k==26 and score>=12 then
     tflag = false
     state = "level2"
+    pscore = score
   elseif k==26 and score<12 then
     start = 'fail'
   elseif k>50 then
     start = "over"
-  end
-  if key == "space" and state=="level2" then
-    k = k+1
   end
 end
 
@@ -65,7 +66,6 @@ function love.draw()
       love.graphics.setColor(1,1,1)
       love.graphics.polygon("fill",400,100,100,500,700,500)
     end
-    love.graphics.print(timer,10,10)
   end
   love.graphics.setColor(1,1,1)
   if timer<0 and state~="level2" then
@@ -73,12 +73,12 @@ function love.draw()
     k = k+1
     f = true
   else
-      timer = 1.25
+      timer = 1
   end
 
   if start=="over" then es.draw() return end
   if start=="fail" then endscrean1.draw() return end
-  if state=="level2" then r1.draw() return end
+  if state=="level2" and roundandend then r1.draw() return end
 end
 
 
@@ -90,7 +90,8 @@ function love.keypressed(key)
     start = "play"
     resetGame()
   end
-  if key == "space" and state == " level2" then
+  if key == "space" and state == "level2" then
+    start = "play"
     resetGame()
   end
   if start=="play" and k>2 and f then

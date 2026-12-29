@@ -13,7 +13,7 @@ function es.draw()
   love.graphics.print("Wanna Challenge Again!",20,200,-.3,2)
   love.graphics.print("Press 'Enter'",450,370,-.3,2)
   love.graphics.draw(sprite4, 10, 350, 0, 8, 8)
-  love.graphics.print("You Have Only Made "..score.." Correct Ans...",10,250,0,1.6,.9)
+  love.graphics.print("You Have Only Made "..pscore+score.." Correct Ans...",10,250,0,1.6,.9)
 end
 
 return es
