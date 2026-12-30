@@ -1,6 +1,6 @@
 # Challenge Your Memory
 
-[![Challenge Your Memory](https://cupid.hackclub.com/api/games/3xaw925eqq/thumbnail.png?v=de136bcb9f1e)](https://cupid.hackclub.com/play/3xaw925eqq)
+[![Challenge Your Memory](https://cupid.hackclub.com/api/games/3xaw925eqq/thumbnail.png?v=fd39f36b24f2)](https://cupid.hackclub.com/play/3xaw925eqq)
 
 **[Play it on Cupid](https://cupid.hackclub.com/play/3xaw925eqq)**
 
