@@ -2,6 +2,9 @@ local ss = require("startscreen")
 local r1 = require("r1")
 local endscrean1 = require("endscrean1")
 local es = require("endscreen")
+local soundEffect = love.audio.newSource("sfx/sound-effect.wav", "static")
+local soundEffect2 = love.audio.newSource("sfx/sound-effect-2.wav", "static")
+
 
 function love.load()
   tfont = love.graphics.newFont(40)
@@ -19,6 +22,8 @@ end
 function resetGame()
   number = {}
   k = 1
+  duration = 0
+  wrongduration = 0
   score = 0
   timer = 1.5
   f = true
@@ -50,6 +55,13 @@ function love.update(dt)
 
   if timer>0 then timer = timer-dt  end
 
+  if duration > 0 then
+    duration = duration - dt
+  end
+  if wrongduration >0 then
+    wrongduration = wrongduration-dt
+  end
+
   if k>=26 and score>=12 then
     tflag = false
     changeover = true
@@ -69,7 +81,7 @@ function love.update(dt)
     k = k+1
     f = true
   end
-  
+
   if timer <0 and k>26 then
     timer = 1
     k=k+1
@@ -124,6 +136,19 @@ function love.draw()
     return
   end
 
+  if duration>0 then
+    love.graphics.setColor(.5,1,.5)
+    love.graphics.rectangle("fill",0,0,850,850)
+    soundEffect:clone():play()  
+    love.graphics.setColor(1,1,1)
+  end
+
+  if wrongduration>0 then
+    love.graphics.setColor(1,.5,.5)
+    love.graphics.rectangle('fill',0,0,850,850)
+    soundEffect2:clone():play()
+    love.graphics.setColor(1,1,1)
+  end
 end
 
 
@@ -148,18 +173,24 @@ function love.keypressed(key)
 
     if key=="r" and number[k-2] == 1 then
       score = score+1
+      duration = .2
 
     elseif key=='c' and number[k-2]==2 then
       score = score+1
+      duration = .2
 
     elseif key=='e' and number[k-2]==3 then
       score = score+1
+      duration = .2
 
     elseif key=='t' and number[k-2]==4 then
       score = score+1
-
+      duration = .2
     end
 
+    if duration <= 0 then
+      wrongduration = .1
+    end
   end
 
 end
