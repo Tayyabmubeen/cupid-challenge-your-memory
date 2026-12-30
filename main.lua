@@ -64,13 +64,18 @@ function love.update(dt)
     start = "over"
   end
 
-  if timer < 0 and state~="level2" then
+  if timer < 0 and k<=26 then
     timer = 1.5
     k = k+1
     f = true
-  else
-      timer = 1
   end
+  
+  if timer <0 and k>26 then
+    timer = 1
+    k=k+1
+    f=true
+  end
+
 
 end
 
